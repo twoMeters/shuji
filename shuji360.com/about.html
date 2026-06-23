@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="关于述己 SHUJI - 由有趣的设计师创立的时尚生活品牌。了解品牌故事、发展历程、设计团队和2㎡空间美学理念。">
+  <meta property="og:title" content="关于述己 - 述己 | SHUJI">
+  <meta property="og:description" content="由有趣的设计师创立的时尚生活品牌，了解述己的品牌故事与设计理念。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="述己 SHUJI">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B83535'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='white'%3E述%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+  <title>关于述己 - 述己 | SHUJI</title>
+  <link rel="stylesheet" href="css/common.css">
+  <style>
+    /* ========== Hero Banner ========== */
+    .about-hero {
+      height: 60vh;
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(20,15,10,0.75), rgba(10,8,5,0.9)), url(https://loremflickr.com/1920/800/creative,workspace,design) center/cover no-repeat;
+      position: relative;
+    }
+
+    .about-hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .about-hero-content .label {
+      font-family: var(--font-en);
+      font-size: var(--fs-sm);
+      letter-spacing: 6px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: var(--space-lg);
+      text-transform: uppercase;
+    }
+
+    .about-hero-content h1 {
+      font-size: var(--fs-3xl);
+      font-weight: 500;
+      letter-spacing: 4px;
+      color: #fff;
+    }
+
+    .about-hero-content p {
+      font-size: var(--fs-md);
+      color: rgba(255,255,255,0.8);
+      margin-top: var(--space-lg);
+      max-width: 480px;
+    }
+
+    /* ========== 品牌故事 ========== */
+    .brand-story {
+      padding: var(--space-4xl) 0;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      align-items: center;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--space-xl);
+    }
+
+    .story-image {
+      aspect-ratio: 4/3;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .story-image .img-bg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .story-image .img-icon {
+      position: absolute;
+      font-size: 64px;
+      opacity: 0.15;
+      color: #fff;
+      pointer-events: none;
+    }
+
+    .story-text h2 {
+      font-size: var(--fs-2xl);
+      font-weight: 500;
+      line-height: 1.3;
+      margin-bottom: var(--space-lg);
+      letter-spacing: 1px;
+    }
+
+    .story-text p {
+      font-size: var(--fs-base);
+      color: var(--color-text-light);
+      line-height: 1.9;
+      margin-bottom: var(--space-md);
+    }
+
+    .story-text .signature {
+      font-family: var(--font-en);
+      font-size: var(--fs-lg);
+      color: var(--color-accent-red);
+      margin-top: var(--space-xl);
+      font-style: italic;
+    }
+
+    /* ========== 2㎡ 理念 ========== */
+    .concept-section {
+      padding: var(--space-4xl) 0;
+      background: var(--color-bg-alt);
+      text-align: center;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-2xl);
+      max-width: var(--max-width);
+      margin: var(--space-3xl) auto 0;
+      padding: 0 var(--space-xl);
+    }
+
+    .concept-card {
+      padding: var(--space-2xl);
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border-light);
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .concept-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .concept-card .icon {
+      font-size: 48px;
+      margin-bottom: var(--space-lg);
+    }
+
+    .concept-card h3 {
+      font-size: var(--fs-lg);
+      font-weight: 400;
+      margin-bottom: var(--space-md);
+    }
+
+    .concept-card p {
+      font-size: var(--fs-sm);
+      color: var(--color-text-light);
+      line-height: 1.8;
+    }
+
+    /* ========== 时间线 ========== */
+    .timeline-section {
+      padding: var(--space-4xl) 0;
+    }
+
+    .timeline {
+      max-width: 800px;
+      margin: var(--space-3xl) auto 0;
+      padding: 0 var(--space-xl);
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--color-border);
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      margin-bottom: var(--space-3xl);
+      position: relative;
+    }
+
+    .timeline-item:nth-child(even) {
+      direction: rtl;
+    }
+
+    .timeline-item:nth-child(even) > * {
+      direction: ltr;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 8px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--color-accent-red);
+      transform: translateX(-50%);
+      z-index: 1;
+      animation: timelineBreathe 3s ease-in-out infinite;
+      animation-delay: calc(var(--i, 0) * 0.6s);
+    }
+
+    @keyframes timelineBreathe {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(184,53,53,0.4); }
+      50% { box-shadow: 0 0 0 12px rgba(184,53,53,0); }
+    }
+
+    .timeline-year {
+      font-family: var(--font-en);
+      font-size: var(--fs-lg);
+      color: var(--color-accent-red);
+      font-weight: bold;
+      text-align: right;
+    }
+
+    .timeline-item:nth-child(even) .timeline-year {
+      text-align: left;
+    }
+
+    .timeline-content h3 {
+      font-size: var(--fs-base);
+      font-weight: 500;
+      margin-bottom: var(--space-sm);
+    }
+
+    .timeline-content p {
+      font-size: var(--fs-sm);
+      color: var(--color-text-light);
+      line-height: 1.7;
+    }
+
+    /* ========== 团队 ========== */
+    .team-section {
+      padding: var(--space-4xl) 0;
+      text-align: center;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-xl);
+      max-width: var(--max-width);
+      margin: var(--space-3xl) auto 0;
+      padding: 0 var(--space-xl);
+    }
+
+    .team-card {
+      text-align: center;
+      transition: transform var(--transition-base);
+      perspective: 800px;
+    }
+
+    .team-card-inner {
+      position: relative;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      transform-style: preserve-3d;
+    }
+
+    .team-card:hover .team-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .team-card-front,
+    .team-card-back {
+      backface-visibility: hidden;
+      border-radius: var(--radius-lg);
+      background: var(--color-white);
+      border: 1px solid var(--color-border-light);
+      padding: var(--space-xl) var(--space-md);
+    }
+
+    .team-card-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+
+    .team-card .team-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .team-card .team-avatar .avatar-bg {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: 500;
+      color: #fff;
+    }
+
+    .team-card h4 {
+      font-size: var(--fs-base);
+      font-weight: 500;
+      margin-bottom: var(--space-xs);
+    }
+
+    .team-card .role {
+      font-size: var(--fs-xs);
+      color: var(--color-accent-red);
+      letter-spacing: 1px;
+      margin-bottom: var(--space-sm);
+    }
+
+    .team-card p {
+      font-size: var(--fs-xs);
+      color: var(--color-text-light);
+      line-height: 1.6;
+      max-width: 200px;
+      margin: 0 auto;
+    }
+
+    /* ========== 联系我们 ========== */
+    .contact-section {
+      padding: var(--space-4xl) 0;
+      background: var(--color-bg-alt);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-xl);
+      max-width: var(--max-width);
+      margin: var(--space-2xl) auto 0;
+      padding: 0 var(--space-xl);
+    }
+
+    .contact-card {
+      text-align: center;
+      padding: var(--space-2xl);
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border-light);
+    }
+
+    .contact-card .icon {
+      font-size: 36px;
+      margin-bottom: var(--space-md);
+    }
+
+    .contact-card h4 {
+      font-size: var(--fs-base);
+      font-weight: 500;
+      margin-bottom: var(--space-sm);
+    }
+
+    .contact-card p {
+      font-size: var(--fs-sm);
+      color: var(--color-text-light);
+      line-height: 1.7;
+    }
+
+    /* 响应式 */
+    @media (max-width: 1024px) {
+      .concept-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .story-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .about-hero-content h1 {
+        font-size: var(--fs-2xl);
+      }
+      
+      .timeline::before {
+        left: 20px;
+      }
+      
+      .timeline-item {
+        grid-template-columns: 50px 1fr;
+        gap: var(--space-lg);
+      }
+      
+      .timeline-item:nth-child(even) {
+        direction: ltr;
+      }
+      
+      .timeline-item::before {
+        left: 26px;
+      }
+      
+      .timeline-year {
+        text-align: left !important;
+        font-size: var(--fs-base);
+      }
+
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-lg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== Hero ==================== -->
+  <section class="about-hero">
+    <div class="about-hero-content fade-in visible">
+      <p class="label">About SHUJI</p>
+      <h1>关于述己</h1>
+      <p>由有趣的设计师创立的时尚生活品牌</p>
+    </div>
+  </section>
+
+  <!-- ==================== 品牌故事 ==================== -->
+  <section class="brand-story">
+    <div class="story-grid">
+      <div class="story-image fade-in">
+        <div class="img-bg" style="background:url(https://loremflickr.com/800/600/creative,workspace,designer) center/cover;"></div>
+      </div>
+      <div class="story-text fade-in">
+        <p class="section-label">Brand Story</p>
+        <h2>只要2m²<br>创意就能撬动世界</h2>
+        <p>述己（SHUJI）诞生于2013年，由一群热爱设计、热爱生活的设计师共同创立。品牌名源自"Shu Ji"——述说自己，表达不被定义的生活方式。</p>
+        <p>我们从人们日常生活的2m²空间出发——办公桌、化妆台、床头柜……用充满巧思的产品设计，让每一个微小的空间都变得有趣而美好。</p>
+        <p>述己相信，设计的力量不在于它有多宏大，而在于它能否在日常生活中带来真实的快乐与便利。</p>
+        <div class="signature">— SHUJI Team</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2㎡ 理念 ==================== -->
+  <section class="concept-section">
+    <div class="container">
+      <p class="section-label">2m² Philosophy</p>
+      <h2 class="section-title">两平米空间美学</h2>
+      <p class="section-desc" style="margin:0 auto;">聚焦于人们生活中的2m²，用产品在这2m²创造万千变化的体验</p>
+    </div>
+    <div class="concept-grid">
+      <div class="concept-card fade-in">
+        <div class="icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-red)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10A15.3 15.3 0 0 1 8 12 15.3 15.3 0 0 1 12 2Z"/><path d="M2 12h20"/></svg></div>
+        <h3>设计驱动</h3>
+        <p>每件产品都源于对美的追求。我们相信好的设计能够改变日常，让普通的生活用品变成艺术品。</p>
+      </div>
+      <div class="concept-card fade-in">
+        <div class="icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-red)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></div>
+        <h3>极致体验</h3>
+        <p>不妥协于任何细节。从键帽弧度到轴体手感，每一个参数都经过反复打磨，只为带来最佳使用体验。</p>
+      </div>
+      <div class="concept-card fade-in">
+        <div class="icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-red)" stroke-width="1.5"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7Z"/></svg></div>
+        <h3>自由表达</h3>
+        <p>述己鼓励每个人用产品表达自我。丰富的配色与款式，让桌面成为个性的延伸。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 发展历程 ==================== -->
+  <section class="timeline-section">
+    <div class="container" style="text-align:center;">
+      <p class="section-label">Milestones</p>
+      <h2 class="section-title">发展历程</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item fade-in" style="--i:0;">
+        <div class="timeline-year">2013</div>
+        <div class="timeline-content">
+          <h3>品牌创立</h3>
+          <p>述己在深圳成立，以"述说自我"为理念，探索设计与生活的融合。</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-in" style="--i:1;">
+        <div class="timeline-year">2017</div>
+        <div class="timeline-content">
+          <h3>DOT圆点键盘发布</h3>
+          <p>颠覆传统的圆形键帽设计惊艳问世，迅速成为现象级产品，奠定述己设计基因。</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-in" style="--i:2;">
+        <div class="timeline-year">2019</div>
+        <div class="timeline-content">
+          <h3>口红键盘爆红</h3>
+          <p>以口红色号为灵感的机械键盘全网爆红，述己正式破圈走向大众视野。</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-in" style="--i:3;">
+        <div class="timeline-year">2021</div>
+        <div class="timeline-content">
+          <h3>产品矩阵扩展</h3>
+          <p>推出鼠标、支架、音箱等多品类产品，构建完整的桌面生态。</p>
+        </div>
+      </div>
+      <div class="timeline-item fade-in" style="--i:4;">
+        <div class="timeline-year">2024</div>
+        <div class="timeline-content">
+          <h3>"2㎡"概念升级</h3>
+          <p>全新品牌战略，围绕办公、美妆、拼搭、户外、休闲五大场景打造产品。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 设计团队 ==================== -->
+  <section class="team-section">
+    <div class="container">
+      <p class="section-label">Our Team</p>
+      <h2 class="section-title">设计团队</h2>
+      <p class="section-desc" style="margin:0 auto;">一群有趣的人，做有趣的产品</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card fade-in">
+        <div class="team-card-inner">
+          <div class="team-card-front">
+            <div class="team-avatar">
+              <div class="avatar-bg" style="background:url(https://loremflickr.com/300/300/portrait,man,designer) center/cover;"></div>
+            </div>
+            <h4>Daniel Chen</h4>
+            <p class="role">首席设计师</p>
+            <p>十年工业设计经验，坚信好的设计能改变日常</p>
+          </div>
+          <div class="team-card-back">
+            <p class="role">Daniel Chen</p>
+            <p style="font-size:var(--fs-sm);color:var(--color-text-light);">"设计是解决问题，不是装饰。"</p>
+            <p style="font-size:var(--fs-xs);color:var(--color-text-muted);">前 · 大疆/华为设计师</p>
+          </div>
+        </div>
+      </div>
+      <div class="team-card fade-in">
+        <div class="team-card-inner">
+          <div class="team-card-front">
+            <div class="team-avatar">
+              <div class="avatar-bg" style="background:url(https://loremflickr.com/300/300/portrait,woman,professional) center/cover;"></div>
+            </div>
+            <h4>Luna Wang</h4>
+            <p class="role">产品经理</p>
+            <p>热衷于探索用户需求，把创意变成好用的产品</p>
+          </div>
+          <div class="team-card-back">
+            <p class="role">Luna Wang</p>
+            <p style="font-size:var(--fs-sm);color:var(--color-text-light);">"好的产品源于对用户的深刻理解。"</p>
+            <p style="font-size:var(--fs-xs);color:var(--color-text-muted);">前 · Apple/IDEO</p>
+          </div>
+        </div>
+      </div>
+      <div class="team-card fade-in">
+        <div class="team-card-inner">
+          <div class="team-card-front">
+            <div class="team-avatar">
+              <div class="avatar-bg" style="background:url(https://loremflickr.com/300/300/portrait,man,creative) center/cover;"></div>
+            </div>
+            <h4>Alex Zhang</h4>
+            <p class="role">CMF设计师</p>
+            <p>痴迷色彩与材质，为每一款产品注入情感温度</p>
+          </div>
+          <div class="team-card-back">
+            <p class="role">Alex Zhang</p>
+            <p style="font-size:var(--fs-sm);color:var(--color-text-light);">"色彩是产品的情緒表达。"</p>
+            <p style="font-size:var(--fs-xs);color:var(--color-text-muted);">色彩趋势研究专家</p>
+          </div>
+        </div>
+      </div>
+      <div class="team-card fade-in">
+        <div class="team-card-inner">
+          <div class="team-card-front">
+            <div class="team-avatar">
+              <div class="avatar-bg" style="background:url(https://loremflickr.com/300/300/portrait,woman,business) center/cover;"></div>
+            </div>
+            <h4>Sophie Li</h4>
+            <p class="role">品牌总监</p>
+            <p>让述己的声音传遍世界，连接每一个有趣灵魂</p>
+          </div>
+          <div class="team-card-back">
+            <p class="role">Sophie Li</p>
+            <p style="font-size:var(--fs-sm);color:var(--color-text-light);">"品牌是会呼吸的生命体。"</p>
+            <p style="font-size:var(--fs-xs);color:var(--color-text-muted);">10年品牌策略经验</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 联系我们 ==================== -->
+  <section class="contact-section">
+    <div class="container" style="text-align:center;">
+      <p class="section-label">Contact Us</p>
+      <h2 class="section-title">联系我们</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card fade-in">
+        <div class="icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-red)" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+        <h4>商务合作</h4>
+        <p>bd@shuji.design</p>
+      </div>
+      <div class="contact-card fade-in">
+        <div class="icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-red)" stroke-width="1.5"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h4>公司地址</h4>
+        <p>深圳市南山区<br>科技园南区</p>
+      </div>
+      <div class="contact-card fade-in">
+        <div class="icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-red)" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg></div>
+        <h4>社交媒体</h4>
+        <p>微信 / 微博 / 小红书<br>搜索「述己SHUJI」</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="探索述己全系列产品 - 机械键盘、鼠标、音箱、支架、计算器等桌面好物。办公2㎡、美妆2㎡、拼搭2㎡、户外2㎡、休闲2㎡全场景覆盖。">
+  <meta property="og:title" content="全部产品 - 述己 | SHUJI">
+  <meta property="og:description" content="探索述己全系列产品，找到属于你的2㎡好物。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="述己 SHUJI">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B83535'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='white'%3E述%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+  <title>产品 - 述己 | SHUJI</title>
+  <link rel="stylesheet" href="css/common.css">
+  <style>
+    /* ========== 页面头部（灰度渐变） ========== */
+    .page-header {
+      padding: calc(var(--nav-height) + var(--space-4xl)) 0 var(--space-3xl);
+      text-align: center;
+      background: linear-gradient(135deg, #E2DFDA 0%, #D0CCC5 35%, #B5B0A7 70%, #9A958D 100%);
+      color: var(--color-text);
+    }
+
+    .page-header h1 {
+      font-size: var(--fs-2xl);
+      font-weight: 300;
+      letter-spacing: 4px;
+      margin-bottom: var(--space-md);
+      color: var(--color-text);
+    }
+
+    .page-header p {
+      font-size: var(--fs-base);
+      color: var(--color-text-light);
+    }
+
+    /* ========== 分类筛选（玻璃效果） ========== */
+    .category-filter {
+      padding: var(--space-2xl) 0;
+      display: flex;
+      justify-content: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      position: sticky;
+      top: var(--nav-height);
+      background: rgba(250,248,244,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 100;
+      border-bottom: 1px solid var(--color-border-light);
+    }
+
+    .category-filter button {
+      padding: 10px 26px;
+      font-size: var(--fs-sm);
+      letter-spacing: 1.5px;
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 100px;
+      background: rgba(255,255,255,0.5);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--color-text-light);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .category-filter button:hover,
+    .category-filter button.active {
+      background: var(--color-text);
+      color: var(--color-white);
+      border-color: var(--color-text);
+    }
+
+    /* ========== 产品网格 ========== */
+    .products-section {
+      padding: var(--space-2xl) 0 var(--space-4xl);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-xl) var(--space-lg);
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--space-xl);
+    }
+
+    .product-card {
+      cursor: pointer;
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .product-card-image {
+      aspect-ratio: 1;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+      position: relative;
+      background: var(--color-bg-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--transition-base);
+    }
+
+    .product-card:hover .product-card-image {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .product-card-image .img-bg {
+      width: 100%;
+      height: 100%;
+      transition: transform var(--transition-slow);
+    }
+
+    .product-card:hover .product-card-image .img-bg {
+      transform: scale(1.06);
+    }
+
+    .product-card-image .img-icon {
+      position: absolute;
+      font-size: 48px;
+      opacity: 0.25;
+      color: #fff;
+      pointer-events: none;
+    }
+
+    /* 快速查看按钮 */
+    .product-card-image .quick-view {
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 10px 24px;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      color: var(--color-text);
+      font-size: var(--fs-xs);
+      letter-spacing: 2px;
+      border-radius: 100px;
+      opacity: 0;
+      transition: all var(--transition-base);
+      white-space: nowrap;
+      box-shadow: var(--shadow-md);
+      pointer-events: none;
+    }
+
+    .product-card:hover .quick-view {
+      bottom: 16px;
+      opacity: 1;
+    }
+
+    .product-card-image .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 12px;
+      font-size: var(--fs-xs);
+      background: var(--color-accent-red);
+      color: white;
+      border-radius: 4px;
+    }
+
+    .product-card-image .badge.new {
+      background: var(--color-accent-green);
+    }
+
+    .product-card h3 {
+      font-size: var(--fs-base);
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--color-text);
+    }
+
+    .product-card .en-name {
+      font-family: var(--font-en);
+      font-size: var(--fs-xs);
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-sm);
+    }
+
+    .product-card .price {
+      font-size: var(--fs-base);
+      color: var(--color-accent-red);
+      font-weight: 500;
+    }
+
+    .product-card .price .original {
+      font-size: var(--fs-xs);
+      color: var(--color-text-muted);
+      text-decoration: line-through;
+      margin-left: var(--space-sm);
+      font-weight: 400;
+    }
+
+    /* ========== 分类标题 ========== */
+    .category-title {
+      grid-column: 1 / -1;
+      font-size: var(--fs-lg);
+      font-weight: 300;
+      letter-spacing: 2px;
+      padding-top: var(--space-xl);
+      margin-bottom: var(--space-sm);
+      color: var(--color-text);
+      border-top: 1px solid var(--color-border-light);
+      display: none;
+    }
+
+    .category-title.show {
+      display: block;
+    }
+
+    /* 响应式 */
+    @media (max-width: 1024px) {
+      .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-md);
+      }
+      
+      .page-header h1 {
+        font-size: var(--fs-xl);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 深色模式适配 */
+    [data-theme="dark"] .category-filter {
+      background: rgba(15,15,15,0.85);
+      border-bottom-color: rgba(255,255,255,0.06);
+    }
+
+    [data-theme="dark"] .category-filter button {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.6);
+    }
+
+    [data-theme="dark"] .category-filter button:hover,
+    [data-theme="dark"] .category-filter button.active {
+      background: var(--color-accent-red);
+      color: #fff;
+      border-color: var(--color-accent-red);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 页面头部 ==================== -->
+  <section class="page-header">
+    <div class="container">
+      <h1>全部产品</h1>
+      <p>探索述己全系列产品，找到属于你的2㎡好物</p>
+    </div>
+  </section>
+
+  <!-- ==================== 分类筛选 ==================== -->
+  <div class="category-filter" id="categoryFilter">
+    <button class="active" data-cat="all">全部</button>
+    <button data-cat="office">办公 2㎡</button>
+    <button data-cat="makeup">美妆 2㎡</button>
+    <button data-cat="building">拼搭 2㎡</button>
+    <button data-cat="outdoor">户外 2㎡</button>
+    <button data-cat="leisure">休闲 2㎡</button>
+  </div>
+
+  <!-- ==================== 产品列表 ==================== -->
+  <section class="products-section">
+    <div class="products-grid" id="productsGrid">
+      <!-- 办公 2㎡ -->
+      <div class="product-card fade-in" data-cat="office">
+        <a href="product-detail.html" style="display:block;color:inherit;">
+          <div class="product-card-image">
+            <div class="img-bg" style="background:url(https://loremflickr.com/600/600/keyboard,mechanical,retro) center/cover;"></div>
+            <span class="badge">热卖</span>
+            <span class="quick-view">快速查看</span>
+          </div>
+          <h3>圆点蓝牙机械键盘</h3>
+          <p class="en-name">DOT Bluetooth Mechanical Keyboard</p>
+          <p class="price">¥399<span class="original">¥499</span></p>
+        </a>
+      </div>
+
+      <div class="product-card fade-in" data-cat="office">
+        <a href="product-detail.html" style="display:block;color:inherit;">
+          <div class="product-card-image">
+            <div class="img-bg" style="background:url(https://loremflickr.com/600/600/keyboard,technology,modern) center/cover;"></div>
+          </div>
+          <h3>小浪蓝牙机械键盘</h3>
+          <p class="en-name">WANDERFREE Mechanical Keyboard</p>
+          <p class="price">¥499</p>
+        </a>
+      </div>
+
+      <div class="product-card fade-in" data-cat="office">
+        <a href="product-detail.html" style="display:block;color:inherit;">
+          <div class="product-card-image">
+            <div class="img-bg" style="background:url(https://loremflickr.com/600/600/keyboard,ergonomic,design) center/cover;"></div>
+          </div>
+          <h3>小翘蓝牙机械键盘</h3>
+          <p class="en-name">Touch Mechanical Keyboard</p>
+          <p class="price">¥549</p>
+        </a>
+      </div>
+
+      <div class="product-card fade-in" data-cat="office">
+        <a href="product-detail.html" style="display:block;color:inherit;">
+          <div class="product-card-image">
+            <div class="img-bg" style="background:url(https://loremflickr.com/600/600/computer,mouse,white) center/cover;"></div>
+            <span class="badge new">新品</span>
+          </div>
+          <h3>小瓣鼠标</h3>
+          <p class="en-name">Petal Mouse</p>
+          <p class="price">¥149</p>
+        </a>
+      </div>
+
+      <div class="product-card fade-in" data-cat="office">
+        <a href="product-detail.html" style="display:block;color:inherit;">
+          <div class="product-card-image">
+            <div class="img-bg" style="background:url(https://loremflickr.com/600/600/laptop,stand,desk) center/cover;"></div>
+          </div>
+          <h3>拉面支架</h3>
+          <p class="en-name">RAMEN Laptop Stand</p>
+          <p class="price">¥199</p>
+        </a>
+      </div>
+
+      <div class="product-card fade-in" data-cat="office">
+        <a href="product-detail.html" style="display:block;color:inherit;">
+          <div class="product-card-image">
+            <div class="img-bg" style="background:url(https://loremflickr.com/600/600/mousepad,desk,minimal) center/cover;"></div>
+          </div>
+          <h3>龙利鼠标垫</h3>
+          <p class="en-name">Lonely Mouse Pad</p>
+          <p class="price">¥89</p>
+        </a>
+      </div>
+
+      <div class="product-card fade-in" data-cat="office">
+        <a href="product-detail.html" style="display:block;color:inherit;">
+          <div class="product-card-image">
+            <div class="img-bg" style="background:url(https://loremflickr.com/600/600/calculator,vintage,retro) center/cover;"></div>
+          </div>
+          <h3>糖豆机械计算器</h3>
+          <p class="en-name">DIGIT Bluetooth Mechanical Calculator</p>
+          <p class="price">¥299</p>
+        </a>
+      </div>
+
+      <div class="product-card fade-in" data-cat="office">
+        <a href="product-detail.html" style="display:block;color:inherit;">
+          <div class="product-card-image">
+            <div class="img-bg" style="background:url(https://loremflickr.com/600/600/desk,mat,minimal) center/cover;"></div>
+          </div>
+          <h3>双色桌垫</h3>
+          <p class="en-name">Reversible Desk Pad</p>
+          <p class="price">¥129</p>
+        </a>
+      </div>
+
+      <div class="product-card fade-in" data-cat="office">
+        <a href="product-detail.html" style="display:block;color:inherit;">
+          <div class="product-card-image">
+            <div class="img-bg" style="background:url(https://loremflickr.com/600/600/usb,hub,technology) center/cover;"></div>
+            <span class="badge new">新品</span>
+          </div>
+          <h3>桌面集线器</h3>
+          <p class="en-name">Desk Hub USB-C</p>
+          <p class="price">¥159</p>
+        </a>
+      </div>
+
+      <!-- 美妆 2㎡ -->
+      <div class="product-card fade-in" data-cat="makeup">
+        <a href="product-detail.html" style="display:block;color:inherit;">
+          <div class="product-card-image">
+            <div class="img-bg" style="background:url(https://loremflickr.com/600/600/lipstick,makeup,cosmetic) center/cover;"></div>
+            <span class="badge">热卖</span>
+          </div>
+          <h3>口红机械键盘</h3>
+          <p class="en-name">Lipstick Mechanical Keyboard</p>
+          <p class="price">¥599<span class="original">¥699</span></p>
+        </a>
+      </div>
+
+      <div class="product-card fade-in" data-cat="makeup">
+        <a href="product-detail.html" style="display:block;color:inherit;">
+          <div class="product-card-image">
+            <div class="img-bg" style="background:url(https://loremflickr.com/600/600/keyboard,pink,beauty) center/cover;"></div>
+          </div>
+          <h3>圆点键盘·口红版</h3>
+          <p class="en-name">DOT Lipstick Edition</p>
+          <p class="price">¥459</p>
+        </a>
+      </div>
+
+      <div class="product-card fade-in" data-cat="makeup">
+        <a href="product-detail.html" style="display:block;color:inherit;">
+          <div class="product-card-image">
+            <div class="img-bg" style="background:url(https://loremflickr.com/600/600/mirror,vanity,beauty) center/cover;"></div>
+            <span class="badge new">新品</span>
+          </div>
+          <h3>化妆镜·蓝牙音箱</h3>
+          <p class="en-name">Vanity Mirror Bluetooth Speaker</p>
+          <p class="price">¥329</p>
+        </a>
+      </div>
+
+      <div class="product-card fade-in" data-cat="makeup">
+        <a href="product-detail.html" style="display:block;color:inherit;">
+          <div class="product-card-image">
+            <div class="img-bg" style="background:url(https://loremflickr.com/600/600/organizer,cosmetic,storage) center/cover;"></div>
+          </div>
+          <h3>美妆收纳盒</h3>
+          <p class="en-name">Makeup Organizer</p>
+          <p class="price">¥199</p>
+        </a>
+      </div>
+
+      <!-- 拼搭 2㎡ -->
+      <div class="product-card fade-in" data-cat="building">
+        <a href="product-detail.html" style="display:block;color:inherit;">
+          <div class="product-card-image">
+            <div class="img-bg" style="background:url(https://loremflickr.com/600/600/blocks,lego,building) center/cover;"></div>
+            <span class="badge new">新品</span>
+          </div>
+          <h3>拼搭机械键盘</h3>
+          <p class="en-name">Block Mechanical Keyboard</p>
+          <p class="price">¥499</p>
+        </a>
+      </div>
+
+      <div class="product-card fade-in" data-cat="building">
+        <a href="product-detail.html" style="display:block;color:inherit;">
+          <div class="product-card-image">
+            <div class="img-bg" style="background:url(https://loremflickr.com/600/600/mouse,gadget,colorful) center/cover;"></div>
+          </div>
+          <h3>积木鼠标</h3>
+          <p class="en-name">Brick Mouse</p>
+          <p class="price">¥179</p>
+        </a>
+      </div>
+
+      <div class="product-card fade-in" data-cat="building">
+        <a href="product-detail.html" style="display:block;color:inherit;">
+          <div class="product-card-image">
+            <div class="img-bg" style="background:url(https://loremflickr.com/600/600/keycap,mechanical,colorful) center/cover;"></div>
+          </div>
+          <h3>拼搭键帽套装</h3>
+          <p class="en-name">Block Keycap Set</p>
+          <p class="price">¥99</p>
+        </a>
+      </div>
+
+      <div class="product-card fade-in" data-cat="building">
+        <a href="product-detail.html" style="display:block;color:inherit;">
+          <div class="product-card-image">
+            <div class="img-bg" style="background:url(https://loremflickr.com/600/600/shelf,organizer,desk) center/cover;"></div>
+          </div>
+          <h3>桌面置物架</h3>
+          <p class="en-name">Block Desktop Shelf</p>
+          <p class="price">¥149</p>
+        </a>
+      </div>
+
+      <!-- 户外 2㎡ -->
+      <div class="product-card fade-in" data-cat="outdoor">
+        <a href="product-detail.html" style="display:block;color:inherit;">
+          <div class="product-card-image">
+            <div class="img-bg" style="background:url(https://loremflickr.com/600/600/speaker,bluetooth,portable) center/cover;"></div>
+          </div>
+          <h3>便携蓝牙音箱</h3>
+          <p class="en-name">Portable Bluetooth Speaker</p>
+          <p class="price">¥259</p>
+        </a>
+      </div>
+
+      <div class="product-card fade-in" data-cat="outdoor">
+        <a href="product-detail.html" style="display:block;color:inherit;">
+          <div class="product-card-image">
+            <div class="img-bg" style="background:url(https://loremflickr.com/600/600/lantern,camping,outdoor) center/cover;"></div>
+            <span class="badge new">新品</span>
+          </div>
+          <h3>露营灯·充电宝</h3>
+          <p class="en-name">Camping Lantern Power Bank</p>
+          <p class="price">¥189</p>
+        </a>
+      </div>
+
+      <div class="product-card fade-in" data-cat="outdoor">
+        <a href="product-detail.html" style="display:block;color:inherit;">
+          <div class="product-card-image">
+            <div class="img-bg" style="background:url(https://loremflickr.com/600/600/keyboard,portable,foldable) center/cover;"></div>
+          </div>
+          <h3>户外折叠键盘</h3>
+          <p class="en-name">Foldable Outdoor Keyboard</p>
+          <p class="price">¥359</p>
+        </a>
+      </div>
+
+      <!-- 休闲 2㎡ -->
+      <div class="product-card fade-in" data-cat="leisure">
+        <a href="product-detail.html" style="display:block;color:inherit;">
+          <div class="product-card-image">
+            <div class="img-bg" style="background:url(https://loremflickr.com/600/600/speaker,retro,vintage) center/cover;"></div>
+            <span class="badge">热卖</span>
+          </div>
+          <h3>复古蓝牙音箱</h3>
+          <p class="en-name">Retro Bluetooth Speaker</p>
+          <p class="price">¥399</p>
+        </a>
+      </div>
+
+      <div class="product-card fade-in" data-cat="leisure">
+        <a href="product-detail.html" style="display:block;color:inherit;">
+          <div class="product-card-image">
+            <div class="img-bg" style="background:url(https://loremflickr.com/600/600/coffee,thermos,cup) center/cover;"></div>
+          </div>
+          <h3>保温咖啡杯</h3>
+          <p class="en-name">Thermos Coffee Cup</p>
+          <p class="price">¥139</p>
+        </a>
+      </div>
+
+      <div class="product-card fade-in" data-cat="leisure">
+        <a href="product-detail.html" style="display:block;color:inherit;">
+          <div class="product-card-image">
+            <div class="img-bg" style="background:url(https://loremflickr.com/600/600/radio,retro,vintage) center/cover;"></div>
+          </div>
+          <h3>桌面收音机</h3>
+          <p class="en-name">Desk Radio</p>
+          <p class="price">¥229</p>
+        </a>
+      </div>
+
+      <div class="product-card fade-in" data-cat="leisure">
+        <a href="product-detail.html" style="display:block;color:inherit;">
+          <div class="product-card-image">
+            <div class="img-bg" style="background:url(https://loremflickr.com/600/600/plant,succulent,pot) center/cover;"></div>
+            <span class="badge new">新品</span>
+          </div>
+          <h3>桌面绿植盆栽</h3>
+          <p class="en-name">Desk Plant Pot</p>
+          <p class="price">¥79</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+  <script>
+    // 分类筛选逻辑
+    document.addEventListener('DOMContentLoaded', () => {
+      const filterBtns = document.querySelectorAll('.category-filter button');
+      const cards = document.querySelectorAll('.product-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          
+          const cat = btn.dataset.cat;
+
+          cards.forEach(card => {
+            if (cat === 'all' || card.dataset.cat === cat) {
+              card.style.display = '';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

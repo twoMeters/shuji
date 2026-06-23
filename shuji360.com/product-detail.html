@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="圆点蓝牙机械键盘 DOT Bluetooth Mechanical Keyboard - 述己经典设计，圆形键帽复古打字机手感，蓝牙双模连接。¥399起。">
+  <meta property="og:title" content="圆点蓝牙机械键盘 - 述己 | SHUJI">
+  <meta property="og:description" content="颠覆传统的圆形键帽设计，复古打字机手感，述己经典之作。">
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="述己 SHUJI">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B83535'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='white'%3E述%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+  <title>圆点蓝牙机械键盘 - 述己 | SHUJI</title>
+  <link rel="stylesheet" href="css/common.css">
+  <style>
+    /* ========== 面包屑 ========== */
+    .breadcrumb {
+      padding: calc(var(--nav-height) + var(--space-lg)) 0 var(--space-md);
+      font-size: var(--fs-xs);
+      color: var(--color-text-muted);
+    }
+
+    .breadcrumb a {
+      color: var(--color-text-muted);
+    }
+
+    .breadcrumb a:hover {
+      color: var(--color-accent-red);
+    }
+
+    .breadcrumb span {
+      margin: 0 var(--space-sm);
+    }
+
+    /* ========== 产品详情区 ========== */
+    .product-detail {
+      padding: var(--space-xl) 0 var(--space-4xl);
+    }
+
+    .product-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      align-items: start;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--space-xl);
+    }
+
+    /* 产品图片区 */
+    .product-gallery {
+      position: sticky;
+      top: calc(var(--nav-height) + var(--space-xl));
+    }
+
+    .product-main-image {
+      aspect-ratio: 1;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+      background: var(--color-bg-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: zoom-in;
+    }
+
+    .product-main-image .img-bg {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.15s ease-out;
+      transform-origin: var(--zoom-x) var(--zoom-y);
+    }
+
+    .product-main-image:hover .img-bg {
+      transform: scale(2);
+    }
+
+    .product-main-image .img-icon {
+      position: absolute;
+      font-size: 80px;
+      opacity: 0.15;
+      color: #fff;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* 放大镜提示 */
+    .product-main-image::after {
+      content: '🔍 悬停放大';
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      padding: 6px 14px;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      font-size: var(--fs-xs);
+      border-radius: 100px;
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .product-main-image:hover::after {
+      opacity: 1;
+    }
+
+    .product-thumbnails {
+      display: flex;
+      gap: var(--space-sm);
+    }
+
+    .product-thumbnails button {
+      width: 72px;
+      height: 72px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 2px solid transparent;
+      padding: 0;
+      cursor: pointer;
+      transition: border-color var(--transition-fast);
+      background: var(--color-bg-alt);
+    }
+
+    .product-thumbnails button.active {
+      border-color: var(--color-accent-red);
+    }
+
+    .product-thumbnails button .thumb-bg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* 产品信息区 */
+    .product-info {
+      max-width: 480px;
+    }
+
+    .product-info .category-link {
+      font-size: var(--fs-xs);
+      letter-spacing: 2px;
+      color: var(--color-accent-red);
+      text-transform: uppercase;
+      margin-bottom: var(--space-md);
+      display: inline-block;
+    }
+
+    .product-info h1 {
+      font-size: var(--fs-2xl);
+      font-weight: 400;
+      margin-bottom: var(--space-sm);
+      line-height: 1.3;
+    }
+
+    .product-info .en-title {
+      font-family: var(--font-en);
+      font-size: var(--fs-md);
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-lg);
+    }
+
+    .product-info .price-block {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+      padding-bottom: var(--space-xl);
+      border-bottom: 1px solid var(--color-border-light);
+    }
+
+    .product-info .current-price {
+      font-size: var(--fs-xl);
+      color: var(--color-accent-red);
+      font-weight: 500;
+    }
+
+    .product-info .original-price {
+      font-size: var(--fs-base);
+      color: var(--color-text-muted);
+      text-decoration: line-through;
+    }
+
+    .product-info .discount-badge {
+      font-size: var(--fs-xs);
+      padding: 2px 8px;
+      background: var(--color-accent-red);
+      color: white;
+      border-radius: 4px;
+    }
+
+    .product-info .desc {
+      font-size: var(--fs-base);
+      color: var(--color-text-light);
+      line-height: 1.9;
+      margin-bottom: var(--space-xl);
+    }
+
+    .product-info .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .product-info .feature-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--fs-sm);
+      color: var(--color-text-light);
+    }
+
+    .product-info .feature-item .icon {
+      font-size: 18px;
+    }
+
+    .product-info .actions {
+      display: flex;
+      gap: var(--space-md);
+    }
+
+    .btn-lg {
+      padding: 14px 40px;
+      font-size: var(--fs-base);
+    }
+
+    /* ========== 产品详情标签页 ========== */
+    .product-tabs-section {
+      padding: var(--space-3xl) 0 var(--space-4xl);
+      background: var(--color-bg-alt);
+    }
+
+    .product-tabs-nav {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-2xl);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .product-tabs-nav button {
+      font-size: var(--fs-base);
+      letter-spacing: 1px;
+      color: var(--color-text-muted);
+      background: none;
+      padding: var(--space-sm) 0;
+      border-bottom: 2px solid transparent;
+      transition: all var(--transition-fast);
+    }
+
+    .product-tabs-nav button.active {
+      color: var(--color-text);
+      border-bottom-color: var(--color-accent-red);
+    }
+
+    .product-tab-content {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 var(--space-xl);
+    }
+
+    .product-tab-panel {
+      display: none;
+    }
+
+    .product-tab-panel.active {
+      display: block;
+    }
+
+    /* 规格表 */
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .specs-table tr {
+      border-bottom: 1px solid var(--color-border-light);
+    }
+
+    .specs-table td {
+      padding: var(--space-md);
+      font-size: var(--fs-sm);
+    }
+
+    .specs-table td:first-child {
+      color: var(--color-text-muted);
+      width: 160px;
+      font-weight: 500;
+    }
+
+    .specs-table td:last-child {
+      color: var(--color-text);
+    }
+
+    /* 产品卖点 */
+    .feature-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-xl);
+      text-align: center;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .feature-highlights .fh-icon {
+      font-size: 40px;
+      margin-bottom: var(--space-md);
+    }
+
+    .feature-highlights h4 {
+      font-size: var(--fs-base);
+      margin-bottom: var(--space-sm);
+    }
+
+    .feature-highlights p {
+      font-size: var(--fs-sm);
+      color: var(--color-text-light);
+      line-height: 1.7;
+    }
+
+    /* ========== 相关推荐 ========== */
+    .related-section {
+      padding: var(--space-4xl) 0;
+      text-align: center;
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-lg);
+      max-width: var(--max-width);
+      margin: var(--space-2xl) auto 0;
+      padding: 0 var(--space-xl);
+    }
+
+    .related-card {
+      cursor: pointer;
+      transition: transform var(--transition-base);
+    }
+
+    .related-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .related-card-image {
+      aspect-ratio: 1;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+      background: var(--color-bg-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .related-card-image .img-bg {
+      width: 100%;
+      height: 100%;
+      transition: transform var(--transition-slow);
+    }
+
+    .related-card-image .img-icon {
+      position: absolute;
+      font-size: 40px;
+      opacity: 0.2;
+      color: #fff;
+      pointer-events: none;
+    }
+
+    .related-card:hover .related-card-image .img-bg {
+      transform: scale(1.06);
+    }
+
+    .related-card h3 {
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .related-card .price {
+      font-size: var(--fs-sm);
+      color: var(--color-accent-red);
+    }
+
+    /* 响应式 */
+    @media (max-width: 1024px) {
+      .product-detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .product-gallery {
+        position: static;
+      }
+
+      .related-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .feature-highlights {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .product-info h1 {
+        font-size: var(--fs-xl);
+      }
+
+      .product-info .actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 面包屑 ==================== -->
+  <section class="container">
+    <div class="breadcrumb">
+      <a href="index.html">首页</a><span>/</span>
+      <a href="products.html">产品</a><span>/</span>
+      <a href="products.html">办公 2㎡</a><span>/</span>
+      圆点蓝牙机械键盘
+    </div>
+  </section>
+
+  <!-- ==================== 产品详情 ==================== -->
+  <section class="product-detail">
+    <div class="product-detail-grid">
+      <!-- 产品图片 -->
+      <div class="product-gallery fade-in">
+        <div class="product-main-image" id="mainImage">
+          <div class="img-bg" id="mainImageBg" style="background:url(https://loremflickr.com/800/800/keyboard,mechanical,retro) center/cover;"></div>
+        </div>
+        <div class="product-thumbnails">
+          <button class="active" data-color="green">
+            <div class="thumb-bg" style="background:url(https://loremflickr.com/150/150/keyboard,green,retro) center/cover;"></div>
+          </button>
+          <button data-color="white">
+            <div class="thumb-bg" style="background:url(https://loremflickr.com/150/150/keyboard,white,minimal) center/cover;"></div>
+          </button>
+          <button data-color="black">
+            <div class="thumb-bg" style="background:url(https://loremflickr.com/150/150/keyboard,black,dark) center/cover;"></div>
+          </button>
+          <button data-color="yellow">
+            <div class="thumb-bg" style="background:url(https://loremflickr.com/150/150/keyboard,yellow,warm) center/cover;"></div>
+          </button>
+        </div>
+      </div>
+
+      <!-- 产品信息 -->
+      <div class="product-info fade-in">
+        <a href="products.html" class="category-link">办公 2㎡</a>
+        <h1>圆点蓝牙机械键盘</h1>
+        <p class="en-title">DOT Bluetooth Mechanical Keyboard</p>
+        
+        <div class="price-block">
+          <span class="current-price">¥399</span>
+          <span class="original-price">¥499</span>
+          <span class="discount-badge">限时优惠</span>
+        </div>
+
+        <p class="desc">
+          颠覆传统的圆形键帽设计，复古打字机风格，搭配蓝牙双模连接。独特的Gateron机械轴体，带来清脆爽快的打字手感。支持Windows/Mac/Android/iOS多平台，让办公成为一种享受。
+        </p>
+
+        <div class="features">
+          <div class="feature-item">
+            <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5"/><circle cx="12" cy="12" r="9"/><path d="M8 12h2M14 12h2"/></svg></span> 蓝牙/有线双模
+          </div>
+          <div class="feature-item">
+            <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="7" y1="10" x2="7" y2="14"/><line x1="11" y1="10" x2="11" y2="14"/></svg></span> 内置4000mAh电池
+          </div>
+          <div class="feature-item">
+            <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></span> 多设备一键切换
+          </div>
+          <div class="feature-item">
+            <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8a6 6 0 0 0-12 0 4.61 4.61 0 0 0 1.5 3.5c.76.76 1.23 1.52 1.41 2.5Z"/></svg></span> 白色LED背光
+          </div>
+          <div class="feature-item">
+            <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span> 全平台兼容
+          </div>
+          <div class="feature-item">
+            <span class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01"/><path d="M6 12h.01M10 12h.01M14 12h.01M18 12h.01"/></svg></span> Gateron机械轴体
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary btn-lg" onclick="alert('已加入购物车！')">立即购买</button>
+          <button class="btn btn-outline btn-lg" onclick="alert('已加入购物车！')">加入购物车</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 产品详情标签页 ==================== -->
+  <section class="product-tabs-section">
+    <div class="product-tabs-nav">
+      <button class="active" data-tab="desc">产品详情</button>
+      <button data-tab="specs">技术规格</button>
+      <button data-tab="faq">常见问题</button>
+    </div>
+
+    <div class="product-tab-content">
+      <!-- 产品详情面板 -->
+      <div class="product-tab-panel active" data-panel="desc">
+        <div class="feature-highlights">
+          <div>
+            <div class="fh-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-red)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10A15.3 15.3 0 0 1 8 12 15.3 15.3 0 0 1 12 2Z"/><path d="M2 12h20"/></svg></div>
+            <h4>复古设计</h4>
+            <p>圆形键帽搭配复古配色，致敬经典打字机美学</p>
+          </div>
+          <div>
+            <div class="fh-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-red)" stroke-width="1.5"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></div>
+            <h4>清脆手感</h4>
+            <p>Gateron青轴，段落感清晰，打字节奏感十足</p>
+          </div>
+          <div>
+            <div class="fh-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-red)" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+            <h4>三设备切换</h4>
+            <p>一键在电脑、平板、手机间自由切换</p>
+          </div>
+        </div>
+        <p style="color:var(--color-text-light);line-height:1.9;">
+          述己圆点蓝牙机械键盘，以复古打字机为灵感，打造独特的圆形键帽设计。每一颗按键都经过精心打磨，不仅外观赏心悦目，更带来舒适的打字体验。
+        </p>
+      </div>
+
+      <!-- 技术规格面板 -->
+      <div class="product-tab-panel" data-panel="specs">
+        <table class="specs-table">
+          <tr><td>产品名称</td><td>圆点蓝牙机械键盘</td></tr>
+          <tr><td>型号</td><td>DOT-001</td></tr>
+          <tr><td>连接方式</td><td>蓝牙5.0 / USB-C有线</td></tr>
+          <tr><td>轴体</td><td>Gateron青轴</td></tr>
+          <tr><td>布局</td><td>79键紧凑布局</td></tr>
+          <tr><td>背光</td><td>白色LED，4档亮度可调</td></tr>
+          <tr><td>电池容量</td><td>4000mAh</td></tr>
+          <tr><td>兼容系统</td><td>Windows / macOS / Android / iOS</td></tr>
+          <tr><td>尺寸</td><td>306 × 144 × 30.6mm</td></tr>
+          <tr><td>重量</td><td>约810g</td></tr>
+          <tr><td>材质</td><td>ABS外壳 + PBT键帽</td></tr>
+          <tr><td>颜色</td><td>复古绿 / 米白色 / 黑色 / 黄色</td></tr>
+        </table>
+      </div>
+
+      <!-- 常见问题面板 -->
+      <div class="product-tab-panel" data-panel="faq">
+        <div style="max-width:600px;">
+          <div style="margin-bottom:var(--space-xl);">
+            <h4 style="margin-bottom:var(--space-sm);">Q: 支持哪些设备？</h4>
+            <p style="color:var(--color-text-light);">支持Windows、macOS、Android、iOS等主流操作系统，通过蓝牙或USB-C有线连接。</p>
+          </div>
+          <div style="margin-bottom:var(--space-xl);">
+            <h4 style="margin-bottom:var(--space-sm);">Q: 电池续航多久？</h4>
+            <p style="color:var(--color-text-light);">4000mAh大容量电池，在关闭背光的情况下可持续使用约4-6周，开启背光约1-2周。</p>
+          </div>
+          <div style="margin-bottom:var(--space-xl);">
+            <h4 style="margin-bottom:var(--space-sm);">Q: 键帽可以更换吗？</h4>
+            <p style="color:var(--color-text-light);">可以。采用标准十字轴心，兼容市面上大部分机械键盘键帽。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 相关推荐 ==================== -->
+  <section class="related-section">
+    <div class="container">
+      <p class="section-label">You May Also Like</p>
+      <h2 class="section-title">相关推荐</h2>
+    </div>
+    <div class="related-grid">
+      <a href="product-detail.html" class="related-card fade-in">
+        <div class="related-card-image">
+          <div class="img-bg" style="background:url(https://loremflickr.com/400/400/computer,mouse,white) center/cover;"></div>
+        </div>
+        <h3>小瓣鼠标</h3>
+        <p class="price">¥149</p>
+      </a>
+      <a href="product-detail.html" class="related-card fade-in">
+        <div class="related-card-image">
+          <div class="img-bg" style="background:url(https://loremflickr.com/400/400/laptop,stand,desk) center/cover;"></div>
+        </div>
+        <h3>拉面支架</h3>
+        <p class="price">¥199</p>
+      </a>
+      <a href="product-detail.html" class="related-card fade-in">
+        <div class="related-card-image">
+          <div class="img-bg" style="background:url(https://loremflickr.com/400/400/keyboard,technology,modern) center/cover;"></div>
+        </div>
+        <h3>小浪蓝牙机械键盘</h3>
+        <p class="price">¥499</p>
+      </a>
+      <a href="product-detail.html" class="related-card fade-in">
+        <div class="related-card-image">
+          <div class="img-bg" style="background:url(https://loremflickr.com/400/400/desk,mat,minimal) center/cover;"></div>
+        </div>
+        <h3>双色桌垫</h3>
+        <p class="price">¥129</p>
+      </a>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+  <script>
+    // 缩略图切换
+    document.querySelectorAll('.product-thumbnails button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.product-thumbnails button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        const colorImages = {
+          green: 'url(https://loremflickr.com/800/800/keyboard,green,retro) center/cover',
+          white: 'url(https://loremflickr.com/800/800/keyboard,white,minimal) center/cover',
+          black: 'url(https://loremflickr.com/800/800/keyboard,black,dark) center/cover',
+          yellow: 'url(https://loremflickr.com/800/800/keyboard,yellow,warm) center/cover'
+        };
+        
+        const mainBg = document.getElementById('mainImageBg');
+        if (mainBg) {
+          mainBg.style.background = colorImages[btn.dataset.color] || colorImages.green;
+        }
+      });
+    });
+
+    // 标签页切换
+    document.querySelectorAll('.product-tabs-nav button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.product-tabs-nav button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        document.querySelectorAll('.product-tab-panel').forEach(panel => {
+          panel.classList.remove('active');
+        });
+        document.querySelector(`[data-panel="${btn.dataset.tab}"]`).classList.add('active');
+      });
+    });
+
+    // 主图放大镜鼠标跟踪
+    const mainImage = document.getElementById('mainImage');
+    if (mainImage) {
+      mainImage.addEventListener('mousemove', (e) => {
+        const rect = mainImage.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        mainImage.style.setProperty('--zoom-x', x + '%');
+        mainImage.style.setProperty('--zoom-y', y + '%');
+      });
+    }
+  </script>
+</body>
+</html>

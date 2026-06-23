@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="述己 SHUJI - 由有趣的设计师创立的时尚生活品牌。聚焦人们生活中的2m²，用产品创造万千变化的体验。探索键盘、鼠标、音箱等桌面好物。">
+  <meta name="keywords" content="述己,SHUJI,机械键盘,蓝牙键盘,桌面好物,2m²,时尚生活,设计师品牌">
+  <meta property="og:title" content="述己 | SHUJI · 只要2m²，就能让生活更有趣">
+  <meta property="og:description" content="由有趣的设计师创立的时尚生活品牌，聚焦于人们生活中的2m²。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="述己 SHUJI">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B83535'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='white'%3E述%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+  <title>述己 | SHUJI · 首页</title>
+  <link rel="stylesheet" href="css/common.css">
+  <style>
+    /* ========== Hero 单张沉浸 ========== */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 650px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: -10%;
+      background: url(https://loremflickr.com/1920/1080/workspace,design,creative) center/cover no-repeat;
+      animation: heroKenBurns 20s ease-in-out infinite alternate;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(212,184,122,0.15) 0%, transparent 50%),
+                  radial-gradient(ellipse at 70% 30%, rgba(184,53,53,0.1) 0%, transparent 50%),
+                  rgba(0,0,0,0.45);
+    }
+
+    @keyframes heroKenBurns {
+      from { transform: scale(1); }
+      to { transform: scale(1.06); }
+    }
+
+    /* 浮动光点粒子 */
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-particle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      animation: floatParticle var(--dur) ease-in-out infinite;
+      animation-delay: var(--delay);
+    }
+
+    .hero-particle:nth-child(1) {
+      width: 180px; height: 180px;
+      background: rgba(212,184,122,0.25);
+      top: 15%; right: 10%;
+      --dur: 8s; --delay: 0s;
+    }
+
+    .hero-particle:nth-child(2) {
+      width: 120px; height: 120px;
+      background: rgba(184,53,53,0.18);
+      top: 60%; left: 8%;
+      --dur: 12s; --delay: -3s;
+    }
+
+    .hero-particle:nth-child(3) {
+      width: 90px; height: 90px;
+      background: rgba(255,255,255,0.15);
+      top: 30%; left: 55%;
+      --dur: 6s; --delay: -5s;
+    }
+
+    .hero-particle:nth-child(4) {
+      width: 140px; height: 140px;
+      background: rgba(184,53,53,0.12);
+      bottom: 25%; right: 25%;
+      --dur: 10s; --delay: -7s;
+    }
+
+    .hero-particle:nth-child(5) {
+      width: 100px; height: 100px;
+      background: rgba(212,184,122,0.15);
+      top: 45%; right: 40%;
+      --dur: 7s; --delay: -2s;
+    }
+
+    @keyframes floatParticle {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(30px, -20px) scale(1.1); }
+      50% { transform: translate(-15px, 25px) scale(0.9); }
+      75% { transform: translate(-25px, -10px) scale(1.05); }
+    }
+
+    /* Hero 内容层 */
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 var(--space-xl);
+      max-width: 900px;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-en);
+      font-size: var(--fs-eyebrow);
+      letter-spacing: 6px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: var(--space-xl);
+      text-transform: uppercase;
+    }
+
+    .hero-title-mega {
+      font-size: var(--fs-mega);
+      font-weight: 300;
+      line-height: 1;
+      color: #fff;
+      letter-spacing: -1px;
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero-title-sub {
+      font-size: var(--fs-3xl);
+      font-weight: 300;
+      line-height: 1.2;
+      color: #fff;
+      margin-bottom: var(--space-lg);
+    }
+
+    .hero-title-sub em {
+      font-style: italic;
+      font-family: var(--font-en);
+      color: var(--color-accent-red);
+      position: relative;
+    }
+
+    .hero-title-sub em::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--color-accent-red);
+      border-radius: 1px;
+    }
+
+    .hero-desc {
+      font-size: var(--fs-md);
+      color: rgba(255,255,255,0.7);
+      margin: 0 auto var(--space-2xl);
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: var(--space-md);
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-actions .btn {
+      color: #fff;
+      border-color: rgba(255,255,255,0.5);
+    }
+
+    .hero-actions .btn:hover {
+      background: #fff;
+      color: var(--color-text);
+      border-color: #fff;
+    }
+
+    .hero-actions .btn-primary {
+      border-color: var(--color-accent-red);
+    }
+
+    .hero-actions .btn-primary:hover {
+      border-color: var(--color-accent-neon);
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 48px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: bounce 2s infinite;
+    }
+
+    .hero-scroll-hint span {
+      font-size: var(--fs-xs);
+      letter-spacing: 3px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 48px;
+      background: rgba(255,255,255,0.4);
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(10px); }
+    }
+
+    /* ========== 场景横向滚动条 ========== */
+    .section-scenes {
+      padding: var(--space-4xl) 0;
+    }
+
+    .scenes-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto var(--space-3xl);
+      padding: 0 var(--space-xl);
+    }
+
+    .scenes-strip {
+      display: flex;
+      gap: var(--space-lg);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding: var(--space-md) var(--space-xl) var(--space-2xl);
+      cursor: grab;
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-border) transparent;
+    }
+
+    .scenes-strip::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .scenes-strip::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .scenes-strip::-webkit-scrollbar-thumb {
+      background: var(--color-border);
+      border-radius: 2px;
+    }
+
+    .scene-card {
+      flex: 0 0 400px;
+      scroll-snap-align: start;
+      position: relative;
+      height: 520px;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      transition: transform var(--transition-base);
+    }
+
+    .scene-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .scene-card:first-child {
+      flex: 0 0 500px;
+    }
+
+    .scene-card .scene-bg {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: transform var(--transition-slow);
+    }
+
+    .scene-card:hover .scene-bg {
+      transform: scale(1.05);
+    }
+
+    .scene-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 50%, transparent 100%);
+    }
+
+    .scene-card-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      padding: var(--space-2xl) var(--space-xl);
+      color: #fff;
+    }
+
+    .scene-card-content .scene-tag {
+      font-family: var(--font-en);
+      font-size: var(--fs-eyebrow);
+      letter-spacing: 3px;
+      opacity: 0.7;
+      margin-bottom: var(--space-sm);
+      text-transform: uppercase;
+    }
+
+    .scene-card-content h3 {
+      font-size: var(--fs-lg);
+      font-weight: 500;
+      margin-bottom: var(--space-xs);
+    }
+
+    .scene-card-content .scene-arrow {
+      display: inline-block;
+      margin-top: var(--space-sm);
+      font-size: var(--fs-sm);
+      opacity: 0;
+      transform: translateX(-10px);
+      transition: all var(--transition-base);
+    }
+
+    .scene-card:hover .scene-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .scenes-progress {
+      width: 200px;
+      height: 2px;
+      background: var(--color-border-light);
+      border-radius: 1px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scenes-progress-bar {
+      height: 100%;
+      background: var(--color-accent-red);
+      border-radius: 1px;
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    /* ========== 产品精选卡片区（不对称布局） ========== */
+    .section-featured {
+      padding: var(--space-4xl) 0;
+      text-align: center;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--space-lg);
+      max-width: var(--max-width);
+      margin: var(--space-3xl) auto 0;
+      padding: 0 var(--space-xl);
+    }
+
+    /* 左大卡片占 7 列（≈60%） */
+    .featured-card.featured-card--large {
+      grid-column: span 7;
+      grid-row: span 3;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .featured-card.featured-card--large .featured-card-image {
+      flex: 1;
+      aspect-ratio: auto;
+      position: relative;
+      overflow: visible;
+      box-shadow: var(--shadow-md);
+      transition: box-shadow var(--transition-base), border-radius var(--transition-base);
+    }
+
+    /* 虚线圈（hover 出现） */
+    .featured-card.featured-card--large .featured-card-image::after {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border: 2px dashed transparent;
+      border-radius: calc(var(--radius-lg) + 12px);
+      transition: border-color var(--transition-base);
+      pointer-events: none;
+    }
+
+    .featured-card.featured-card--large:hover .featured-card-image::after {
+      border-color: var(--color-accent-gold);
+    }
+
+    /* 右小卡片占 5 列（≈40%） */
+    .featured-card:not(.featured-card--large) {
+      grid-column: span 5;
+      display: grid;
+      grid-template-columns: 0 auto;
+      gap: var(--space-md);
+      align-items: stretch;
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      padding-left: 0;
+      transition: padding-left var(--transition-fast);
+    }
+
+    /* hover 左侧红色竖线 */
+    .featured-card:not(.featured-card--large)::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 4px;
+      bottom: 4px;
+      width: 3px;
+      background: var(--color-accent-red);
+      border-radius: 2px;
+      transform: scaleY(0);
+      transition: transform var(--transition-base);
+    }
+
+    .featured-card:not(.featured-card--large):hover {
+      padding-left: 14px;
+    }
+
+    .featured-card:not(.featured-card--large):hover::before {
+      transform: scaleY(1);
+    }
+
+    .featured-card:not(.featured-card--large) .featured-card-image {
+      width: 100px;
+      height: 100px;
+      aspect-ratio: auto;
+      border-radius: var(--radius-md);
+      flex-shrink: 0;
+    }
+
+    .featured-card:not(.featured-card--large) .featured-card-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    /* 通用卡片样式 */
+    .featured-card {
+      text-align: left;
+      cursor: pointer;
+      transition: transform var(--transition-base), padding-left var(--transition-fast);
+    }
+
+    .featured-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .featured-card.featured-card--large:hover {
+      transform: translateY(-8px);
+    }
+
+    .featured-card-image {
+      aspect-ratio: 1;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--transition-base);
+    }
+
+    .featured-card:hover .featured-card-image {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .featured-card-image .img-bg {
+      width: 100%;
+      height: 100%;
+      transition: transform var(--transition-slow);
+    }
+
+    .featured-card:hover .featured-card-image .img-bg {
+      transform: scale(1.08);
+    }
+
+    .featured-card-image .card-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 12px;
+      font-size: var(--fs-xs);
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      border-radius: 4px;
+      letter-spacing: 1px;
+    }
+
+    .featured-card h3 {
+      font-size: var(--fs-base);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .featured-card.featured-card--large h3 {
+      font-size: var(--fs-md);
+    }
+
+    .featured-card .en-name {
+      font-family: var(--font-en);
+      font-size: var(--fs-xs);
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-sm);
+    }
+
+    .featured-card .price {
+      font-size: var(--fs-base);
+      color: var(--color-accent-red);
+      font-weight: 500;
+    }
+
+    /* ========== 品牌数据（等宽字体+光晕+竖线分隔） ========== */
+    .section-stats {
+      padding: var(--space-3xl) 0;
+      background: var(--color-bg-alt);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 背景光晕 */
+    .section-stats::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(184,53,53,0.06) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .stats-grid {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 var(--space-xl);
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-item {
+      flex: 1;
+      padding: var(--space-lg) var(--space-2xl);
+      position: relative;
+    }
+
+    /* 竖线分隔 */
+    .stat-item + .stat-item::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 15%;
+      height: 70%;
+      width: 1px;
+      background: var(--color-border);
+    }
+
+    .stat-item .stat-number {
+      font-family: var(--font-mono);
+      font-size: var(--fs-3xl);
+      font-weight: 600;
+      color: var(--color-accent-red);
+      margin-bottom: var(--space-sm);
+      line-height: 1;
+      letter-spacing: -2px;
+      position: relative;
+      display: inline-block;
+    }
+
+    /* 数字光晕 */
+    .stat-item .stat-number::after {
+      content: '';
+      position: absolute;
+      inset: -16px -24px;
+      background: radial-gradient(ellipse at center, rgba(184,53,53,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .stat-item .stat-number small {
+      font-size: var(--fs-lg);
+      font-weight: 400;
+      font-family: var(--font-mono);
+    }
+
+    .stat-item .stat-label {
+      font-size: var(--fs-sm);
+      color: var(--color-text-light);
+      letter-spacing: 2px;
+    }
+
+    /* ========== 品牌氛围区 ========== */
+    .section-brand {
+      position: relative;
+      padding: var(--space-4xl) 0;
+      background: #0D0D0D;
+      overflow: hidden;
+    }
+
+    .brand-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.35;
+      background: url(https://loremflickr.com/1920/800/team,creative,studio) center/cover no-repeat;
+      filter: brightness(0.6) saturate(0.5);
+    }
+
+    .brand-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      padding: var(--space-3xl) var(--space-xl);
+    }
+
+    .brand-quote {
+      font-family: var(--font-en);
+      font-size: var(--fs-2xl);
+      font-style: italic;
+      color: #fff;
+      line-height: 1.5;
+      margin-bottom: var(--space-2xl);
+      position: relative;
+    }
+
+    .brand-quote::before {
+      content: '“';
+      font-size: 160px;
+      position: absolute;
+      top: -60px;
+      left: -40px;
+      color: rgba(212,184,122,0.15);
+      line-height: 1;
+      font-family: var(--font-en);
+    }
+
+    .brand-manifesto {
+      font-size: var(--fs-md);
+      color: rgba(255,255,255,0.6);
+      line-height: 2;
+      max-width: 560px;
+      margin: 0 auto var(--space-2xl);
+    }
+
+    .brand-divider {
+      width: 40px;
+      height: 2px;
+      background: var(--color-accent-gold);
+      margin: 0 auto var(--space-xl);
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--color-accent-gold);
+      font-family: var(--font-en);
+      font-size: var(--fs-sm);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      transition: gap var(--transition-fast);
+    }
+
+    .brand-link:hover {
+      gap: 14px;
+      color: #fff;
+    }
+
+    .brand-link svg {
+      transition: transform var(--transition-fast);
+    }
+
+    .brand-link:hover svg {
+      transform: translateX(4px);
+    }
+
+    /* ========== CTA 订阅（玻璃拟态） ========== */
+    .section-cta {
+      padding: var(--space-4xl) 0;
+      background: #0D0D0D;
+      text-align: center;
+      color: #fff;
+    }
+
+    .section-cta .cta-label {
+      font-family: var(--font-en);
+      font-size: var(--fs-eyebrow);
+      letter-spacing: 5px;
+      color: var(--color-accent-gold);
+      margin-bottom: var(--space-md);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .section-cta h2 {
+      font-size: var(--fs-2xl);
+      font-weight: 500;
+      margin-bottom: var(--space-md);
+      letter-spacing: 2px;
+    }
+
+    .section-cta p {
+      color: rgba(255,255,255,0.5);
+      margin-bottom: var(--space-2xl);
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-form {
+      display: flex;
+      gap: var(--space-sm);
+      max-width: 520px;
+      margin: 0 auto var(--space-2xl);
+    }
+
+    .cta-form input {
+      flex: 1;
+      padding: 16px 24px;
+      font-size: var(--fs-sm);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #fff;
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .cta-form input::placeholder {
+      color: rgba(255,255,255,0.3);
+    }
+
+    .cta-form input:focus {
+      border-color: var(--color-accent-red);
+      box-shadow: 0 0 0 4px rgba(184,53,53,0.15);
+    }
+
+    .cta-form button {
+      padding: 16px 36px;
+      background: var(--color-accent-red);
+      color: #fff;
+      border: none;
+      font-size: var(--fs-sm);
+      letter-spacing: 2px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background var(--transition-fast), box-shadow var(--transition-fast);
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .cta-form button:hover {
+      background: var(--color-accent-neon);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .cta-social {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-lg);
+    }
+
+    .cta-social a {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: rgba(255,255,255,0.4);
+      transition: all var(--transition-fast);
+    }
+
+    .cta-social a:hover {
+      color: #fff;
+      background: rgba(255,255,255,0.08);
+    }
+
+    /* ========== 响应式 ========== */
+    @media (max-width: 1024px) {
+      .featured-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .featured-card.featured-card--large {
+        grid-column: span 2;
+        grid-row: auto;
+      }
+
+      .featured-card.featured-card--large .featured-card-image {
+        aspect-ratio: 4/3;
+        overflow: hidden;
+      }
+
+      .featured-card.featured-card--large .featured-card-image::after {
+        display: none;
+      }
+
+      .featured-card:not(.featured-card--large) {
+        grid-column: span 1;
+        display: block;
+        padding-left: 0;
+      }
+
+      .featured-card:not(.featured-card--large)::before {
+        display: none;
+      }
+
+      .featured-card:not(.featured-card--large) .featured-card-image {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        border-radius: var(--radius-lg);
+        margin-bottom: var(--space-md);
+      }
+
+      .scene-card {
+        flex: 0 0 320px;
+        height: 420px;
+      }
+
+      .scene-card:first-child {
+        flex: 0 0 380px;
+      }
+
+      .hero-title-mega {
+        font-size: var(--fs-display);
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-xl);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        height: 90vh;
+        min-height: 520px;
+      }
+      
+      .section-fun {
+        height: 60vh;
+        min-height: 360px;
+      }
+
+      .stats-grid {
+        flex-wrap: wrap;
+        gap: 0;
+      }
+
+      .stat-item {
+        flex: 0 0 50%;
+        padding: var(--space-md) var(--space-lg);
+      }
+
+      .stat-item:nth-child(3)::after {
+        display: none;
+      }
+
+      .brand-quote {
+        font-size: var(--fs-xl);
+      }
+
+      .brand-quote::before {
+        font-size: 100px;
+        top: -40px;
+        left: -20px;
+      }
+      
+      .featured-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .scene-card {
+        flex: 0 0 280px;
+        height: 380px;
+      }
+
+      .scene-card:first-child {
+        flex: 0 0 320px;
+      }
+
+      .hero-title-mega {
+        font-size: var(--fs-3xl);
+      }
+
+      .hero-title-sub {
+        font-size: var(--fs-2xl);
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat-item .stat-number {
+        font-size: var(--fs-xl);
+      }
+
+      .cta-form {
+        flex-direction: column;
+        padding: 0 var(--space-lg);
+      }
+
+      .section-cta h2 {
+        font-size: var(--fs-xl);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== Hero ==================== -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-particles">
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Fun 2m² · 述己 SHUJI</p>
+      <h1 class="hero-title-mega">只要2m²</h1>
+      <h2 class="hero-title-sub">就能让生活 <em>更有趣</em></h2>
+      <p class="hero-desc">由有趣的设计师创立的时尚生活品牌，聚焦于人们生活中的2m²，用产品创造万千变化的体验。</p>
+      <div class="hero-actions">
+        <a href="products.html" class="btn btn-primary">探索产品</a>
+        <a href="about.html" class="btn btn-glow">品牌故事</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>向下探索</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 场景导航 ==================== -->
+  <section class="section-scenes">
+    <div class="scenes-header">
+      <p class="section-label">2m² Scenes</p>
+      <h2 class="section-title">探索你的2m²</h2>
+      <p class="section-desc" style="margin:0 auto;">五个场景，五种生活，找到属于你的那2m²</p>
+    </div>
+    <div class="scenes-strip" id="scenesStrip">
+      <a href="products.html" class="scene-card fade-in stagger-1">
+        <div class="scene-bg" style="background-image:url(https://loremflickr.com/800/1040/lifestyle,creative,design);"></div>
+        <div class="scene-card-content">
+          <p class="scene-tag">Fun 2m²</p>
+          <h3>趣味生活<br>由此开始</h3>
+          <span class="scene-arrow">探索 →</span>
+        </div>
+      </a>
+      <a href="products.html" class="scene-card fade-in stagger-2">
+        <div class="scene-bg" style="background-image:url(https://loremflickr.com/800/1040/office,desk,workspace);"></div>
+        <div class="scene-card-content">
+          <p class="scene-tag">Office</p>
+          <h3>办公 2㎡</h3>
+          <span class="scene-arrow">探索 →</span>
+        </div>
+      </a>
+      <a href="products.html" class="scene-card fade-in stagger-3">
+        <div class="scene-bg" style="background-image:url(https://loremflickr.com/800/1040/blocks,building,creative);"></div>
+        <div class="scene-card-content">
+          <p class="scene-tag">Building</p>
+          <h3>拼搭 2㎡</h3>
+          <span class="scene-arrow">探索 →</span>
+        </div>
+      </a>
+      <a href="products.html" class="scene-card fade-in stagger-4">
+        <div class="scene-bg" style="background-image:url(https://loremflickr.com/800/1040/camping,outdoor,nature);"></div>
+        <div class="scene-card-content">
+          <p class="scene-tag">Outdoor</p>
+          <h3>户外 2㎡</h3>
+          <span class="scene-arrow">探索 →</span>
+        </div>
+      </a>
+      <a href="products.html" class="scene-card fade-in stagger-4">
+        <div class="scene-bg" style="background-image:url(https://loremflickr.com/800/1040/coffee,music,reading);"></div>
+        <div class="scene-card-content">
+          <p class="scene-tag">Leisure</p>
+          <h3>休闲 2㎡</h3>
+          <span class="scene-arrow">探索 →</span>
+        </div>
+      </a>
+      <a href="products.html" class="scene-card fade-in stagger-5">
+        <div class="scene-bg" style="background-image:url(https://loremflickr.com/800/1040/makeup,cosmetics,beauty);"></div>
+        <div class="scene-card-content">
+          <p class="scene-tag">Makeup</p>
+          <h3>美妆 2㎡</h3>
+          <span class="scene-arrow">探索 →</span>
+        </div>
+      </a>
+    </div>
+    <div class="scenes-progress">
+      <div class="scenes-progress-bar" id="scenesProgress"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 精选产品 ==================== -->
+  <section class="section-featured">
+    <div class="container">
+      <p class="section-label">Featured Products</p>
+      <h2 class="section-title">精选好物</h2>
+      <p class="section-desc" style="margin:0 auto;">每一件产品，都是述己对2㎡空间美学的极致诠释</p>
+    </div>
+    <div class="featured-grid">
+      <a href="product-detail.html" class="featured-card featured-card--large fade-in stagger-1">
+        <div class="featured-card-image">
+          <div class="img-bg" style="background:url(https://loremflickr.com/800/900/keyboard,mechanical,retro) center/cover;"></div>
+          <span class="card-tag">热卖</span>
+        </div>
+        <h3>圆点蓝牙机械键盘</h3>
+        <p class="en-name">DOT Bluetooth Mechanical Keyboard</p>
+        <p class="price">¥399 起</p>
+      </a>
+      <a href="product-detail.html" class="featured-card fade-in stagger-2">
+        <div class="featured-card-image">
+          <div class="img-bg" style="background:url(https://loremflickr.com/200/200/computer,mouse,white) center/cover;"></div>
+          <span class="card-tag">新品</span>
+        </div>
+        <div class="featured-card-body">
+          <h3>小瓣鼠标</h3>
+          <p class="en-name">Petal Mouse</p>
+          <p class="price">¥149 起</p>
+        </div>
+      </a>
+      <a href="product-detail.html" class="featured-card fade-in stagger-3">
+        <div class="featured-card-image">
+          <div class="img-bg" style="background:url(https://loremflickr.com/200/200/keyboard,technology,modern) center/cover;"></div>
+        </div>
+        <div class="featured-card-body">
+          <h3>小浪蓝牙机械键盘</h3>
+          <p class="en-name">WANDERFREE Mechanical Keyboard</p>
+          <p class="price">¥499 起</p>
+        </div>
+      </a>
+      <a href="product-detail.html" class="featured-card fade-in stagger-4">
+        <div class="featured-card-image">
+          <div class="img-bg" style="background:url(https://loremflickr.com/200/200/lipstick,makeup,cosmetic) center/cover;"></div>
+          <span class="card-tag">限定</span>
+        </div>
+        <div class="featured-card-body">
+          <h3>口红机械键盘</h3>
+          <p class="en-name">Lipstick Mechanical Keyboard</p>
+          <p class="price">¥599 起</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== 品牌数据 ==================== -->
+  <section class="section-stats">
+    <div class="stats-grid">
+      <div class="stat-item fade-in">
+        <div class="stat-number">10<small>+</small></div>
+        <div class="stat-label">年设计经验</div>
+      </div>
+      <div class="stat-item fade-in">
+        <div class="stat-number">200<small>万+</small></div>
+        <div class="stat-label">全球用户</div>
+      </div>
+      <div class="stat-item fade-in">
+        <div class="stat-number">50<small>+</small></div>
+        <div class="stat-label">设计奖项</div>
+      </div>
+      <div class="stat-item fade-in">
+        <div class="stat-number">30<small>+</small></div>
+        <div class="stat-label">国家/地区</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 品牌氛围区 ==================== -->
+  <section class="section-brand section-dark">
+    <div class="brand-bg"></div>
+    <div class="brand-content fade-in">
+      <p class="brand-quote">设计不是为了取悦所有人，而是为了让对的人一见倾心。</p>
+      <div class="brand-divider"></div>
+      <p class="brand-manifesto">述己由一群有趣的设计师创立，我们相信好的产品能让人与空间建立情感连接。每一件作品都是我们对生活美学的理解与表达。</p>
+      <a href="about.html" class="brand-link">
+        了解更多
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== CTA 订阅 ==================== -->
+  <section class="section-cta section-dark">
+    <div class="container">
+      <p class="cta-label">Stay Connected</p>
+      <h2>加入述己社区</h2>
+      <p>订阅获取最新产品资讯、独家优惠和设计灵感，第一时间了解述己新品发布。</p>
+      <form class="cta-form" onsubmit="event.preventDefault(); alert('感谢订阅！')">
+        <input type="email" placeholder="输入您的邮箱地址" required>
+        <button type="submit">立即订阅</button>
+      </form>
+      <div class="cta-social">
+        <a href="#" aria-label="微信">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.952-7.062-6.122zm-2.18 2.769c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982z"/></svg>
+        </a>
+        <a href="#" aria-label="微博">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.739 5.443zm-1.426-8.158c-2.704.073-4.727 1.37-4.521 2.896.205 1.526 2.181 2.706 4.885 2.631 2.704-.076 4.728-1.372 4.521-2.898-.206-1.525-2.18-2.704-4.885-2.629zm8.09-5.132c.307-.058.607-.108.896-.15 1.948-.287 3.38.584 4.098 2.088.41.875.48 2.034-.004 2.94-.149.281-.368.504-.607.664.082.652-.175 1.437-.645 1.97-.616.697-1.544 1.067-2.468 1.031.204.907-.166 1.693-.737 2.182-.465.398-1.108.56-1.87.484-.559-.055-.813-.116-1.248-.38.345-.306.618-.78.655-1.246.05-.641-.339-1.29-.95-1.587-.936-.454-2.2-.33-3.105.338-.903.667-1.234 1.767-.792 2.614.166.314.395.552.656.72.138.09.283.17.434.235-1.256.16-2.508-.14-3.372-.899-.919-.808-1.294-2.055-1.102-3.367.202-1.388 1.069-2.657 2.234-3.352.87-.519 2.015-.756 3.17-.693zM5.668 6.72c.9-1.299 2.487-2.148 4.03-2.148.947 0 1.88.29 2.687.835l-.593.639a4.93 4.93 0 0 0-2.424-.644 4.85 4.85 0 0 0-3.536 1.566l-.644-.59c.142-.168.29-.33.48-.49v.832zm1.102 1.17a3.14 3.14 0 0 1 2.564-1.365c.6 0 1.19.18 1.694.524l-.489.527a2.36 2.36 0 0 0-1.447-.493 2.3 2.3 0 0 0-1.887.958l-.616-.566c.055-.07.112-.137.181-.203v.618zm4.975-5.232c1.884.022 3.63.852 4.769 2.185l-.596.57a5.32 5.32 0 0 0-4.195-1.927 5.4 5.4 0 0 0-1.814.32l.06-.78c.26-.12.543-.213.843-.273a5.6 5.6 0 0 1 .933-.095z"/></svg>
+        </a>
+        <a href="#" aria-label="小红书">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="4"/><circle cx="12" cy="12" r="4"/><path d="M16 8v4"/></svg>
+        </a>
+        <a href="#" aria-label="抖音">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.89a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.27 6.27 0 0 0-1-.05A6.26 6.26 0 0 0 6 15.63a6.26 6.26 0 0 0 8.62 5.62 6.1 6.1 0 0 0 3.18-3.43 6.5 6.5 0 0 0 .35-2.17V8.08A8.28 8.28 0 0 0 24 9.77V6.5a5 5 0 0 1-4.41.19z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

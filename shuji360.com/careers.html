@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="加入述己 SHUJI - 与有趣的人一起创造打动人心的产品。查看热招岗位：工业设计师、前端开发、品牌经理等。深圳南山。">
+  <meta property="og:title" content="招贤纳士 - 述己 | SHUJI">
+  <meta property="og:description" content="与有趣的人一起，创造打动人心的产品。加入述己，做真实的自己。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="述己 SHUJI">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B83535'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='white'%3E述%3C/text%3E%3C/svg%3E" type="image/svg+xml">
+  <title>招贤纳士 - 述己 | SHUJI</title>
+  <link rel="stylesheet" href="css/common.css">
+  <style>
+    /* ========== Hero Banner ========== */
+    .careers-hero {
+      height: 55vh;
+      min-height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(20,15,10,0.75), rgba(8,5,3,0.92)), url(https://loremflickr.com/1920/800/team,creative,office) center/cover no-repeat;
+      position: relative;
+    }
+
+    .careers-hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .careers-hero-content .label {
+      font-family: var(--font-en);
+      font-size: var(--fs-sm);
+      letter-spacing: 6px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: var(--space-sm);
+    }
+
+    .careers-hero-content h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 500;
+      color: #fff;
+      margin-bottom: var(--space-sm);
+      letter-spacing: 4px;
+    }
+
+    .careers-hero-content p {
+      color: rgba(255,255,255,0.75);
+      font-size: var(--fs-base);
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* ========== Why Join Us ========== */
+    .section-why {
+      padding: var(--space-3xl) 0;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-2xl);
+    }
+
+    @media (max-width: 768px) {
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .why-grid { grid-template-columns: 1fr; }
+    }
+
+    .why-card {
+      text-align: center;
+      padding: var(--space-xl) var(--space-md);
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border-light);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .why-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .why-card .icon {
+      margin-bottom: var(--space-md);
+      transition: transform 0.4s ease;
+    }
+
+    .why-card:hover .icon {
+      transform: rotateY(180deg);
+    }
+
+    .why-card h3 {
+      font-size: var(--fs-lg);
+      margin-bottom: var(--space-xs);
+    }
+
+    .why-card p {
+      font-size: var(--fs-sm);
+      color: var(--color-text-light);
+      line-height: 1.7;
+    }
+
+    /* ========== Culture ========== */
+    .section-culture {
+      background: var(--color-bg-light);
+      padding: var(--space-3xl) 0;
+    }
+
+    .culture-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3xl);
+      align-items: center;
+      margin-top: var(--space-2xl);
+    }
+
+    @media (max-width: 768px) {
+      .culture-content { grid-template-columns: 1fr; }
+    }
+
+    .culture-image {
+      aspect-ratio: 4/3;
+      border-radius: var(--radius-lg);
+      background: url(https://loremflickr.com/800/600/creative,teamwork,studio) center/cover no-repeat;
+      overflow: hidden;
+    }
+
+    .culture-text h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin-bottom: var(--space-md);
+    }
+
+    .culture-text p {
+      color: var(--color-text-light);
+      line-height: 1.9;
+      margin-bottom: var(--space-md);
+    }
+
+    .culture-values {
+      list-style: none;
+      padding: 0;
+      margin-top: var(--space-lg);
+    }
+
+    .culture-values li {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      font-weight: 500;
+    }
+
+    .culture-values li::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--color-accent-red);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ========== Positions ========== */
+    .section-positions {
+      padding: var(--space-3xl) 0;
+    }
+
+    .position-filters {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: var(--space-xl);
+      margin-bottom: var(--space-2xl);
+    }
+
+    .filter-btn {
+      padding: 8px 24px;
+      border: 1px solid var(--color-border);
+      border-radius: 100px;
+      background: transparent;
+      font-size: var(--fs-sm);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--color-text);
+      color: #fff;
+      border-color: var(--color-text);
+    }
+
+    .positions-list {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .position-card {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      margin-bottom: var(--space-md);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid var(--color-border-light);
+    }
+
+    .position-card:hover {
+      border-color: var(--color-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .position-card.open .position-detail {
+      max-height: 600px;
+      opacity: 1;
+      margin-top: var(--space-lg);
+      padding-top: var(--space-lg);
+    }
+
+    .position-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 480px) {
+      .position-header { flex-direction: column; }
+    }
+
+    .position-info h3 {
+      font-size: var(--fs-lg);
+      margin-bottom: 4px;
+    }
+
+    .position-meta {
+      display: flex;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .position-meta span {
+      font-size: var(--fs-xs);
+      color: var(--color-text-light);
+    }
+
+    .position-meta .tag-full {
+      background: #e8f5e9;
+      color: #2e7d32;
+      padding: 2px 12px;
+      border-radius: 100px;
+      font-weight: 500;
+    }
+
+    .position-meta .tag-hot {
+      background: #fce4ec;
+      color: #c62828;
+      padding: 2px 12px;
+      border-radius: 100px;
+      font-weight: 500;
+    }
+
+    .position-arrow {
+      font-size: var(--fs-sm);
+      color: var(--color-text-light);
+      transition: transform 0.3s ease;
+    }
+
+    .position-card.open .position-arrow {
+      transform: rotate(180deg);
+    }
+
+    .position-detail {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      border-top: 1px solid transparent;
+      transition: max-height 0.4s ease, opacity 0.3s ease, margin-top 0.3s ease, padding-top 0.3s ease, border-color 0.3s ease;
+    }
+
+    .position-detail h4 {
+      font-size: var(--fs-base);
+      margin-bottom: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+
+    .position-detail h4:first-child {
+      margin-top: 0;
+    }
+
+    .position-detail ul {
+      padding-left: 20px;
+      color: var(--color-text-light);
+      line-height: 2;
+    }
+
+    .btn-apply {
+      display: inline-block;
+      margin-top: var(--space-md);
+      padding: 8px 32px;
+      background: var(--color-accent-red);
+      color: #fff;
+      border-radius: 100px;
+      font-size: var(--fs-sm);
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.3s ease;
+      text-decoration: none;
+    }
+
+    .btn-apply:hover {
+      opacity: 0.85;
+    }
+
+    /* ========== Benefits ========== */
+    .section-benefits {
+      background: var(--color-bg-light);
+      padding: var(--space-3xl) 0;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-2xl);
+    }
+
+    @media (max-width: 768px) {
+      .benefits-grid { grid-template-columns: 1fr; }
+    }
+
+    .benefit-card {
+      background: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+
+    .benefit-card .icon {
+      flex-shrink: 0;
+    }
+
+    .benefit-card h4 {
+      font-size: var(--fs-base);
+      margin-bottom: 4px;
+    }
+
+    .benefit-card p {
+      font-size: var(--fs-sm);
+      color: var(--color-text-light);
+      line-height: 1.7;
+    }
+
+    /* ========== CTA ========== */
+    .section-cta-careers {
+      padding: var(--space-3xl) 0;
+      text-align: center;
+    }
+
+    .cta-box {
+      background: #0D0D0D;
+      color: #fff;
+      border-radius: var(--radius-xl);
+      padding: var(--space-3xl) var(--space-xl);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .cta-box h2 {
+      color: #fff;
+      margin-bottom: var(--space-sm);
+    }
+
+    .cta-box p {
+      color: rgba(255,255,255,0.7);
+      margin-bottom: var(--space-xl);
+    }
+
+    .cta-box .btn {
+      background: var(--color-accent-red);
+      color: #fff;
+      border: none;
+      padding: 12px 36px;
+      border-radius: 100px;
+      font-size: var(--fs-base);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: opacity 0.3s ease;
+    }
+
+    .cta-box .btn:hover {
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== Hero ==================== -->
+  <section class="careers-hero">
+    <div class="careers-hero-content fade-in visible">
+      <p class="label">Join SHUJI</p>
+      <h1>招贤纳士</h1>
+      <p>与有趣的人一起，创造打动人心的产品</p>
+    </div>
+  </section>
+
+  <!-- ==================== Why Join ==================== -->
+  <section class="section-why">
+    <div class="container">
+      <p class="section-label">Why SHUJI</p>
+      <h2 class="section-title">为什么选择述己</h2>
+      <div class="why-grid">
+        <div class="why-card fade-in">
+          <div class="icon">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-red)" stroke-width="1.5"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          </div>
+          <h3>设计驱动</h3>
+          <p>我们相信好的设计来自对生活的热爱。在这里，每一个细节都被认真对待。</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="icon">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-red)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>自由成长</h3>
+          <p>扁平化管理，弹性工作时间。我们更看重你在做的事，而不是你坐的椅子。</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="icon">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-red)" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>有趣团队</h3>
+          <p>一群对设计有执念、对生活有热情的伙伴，工作也可以是件快乐的事。</p>
+        </div>
+        <div class="why-card fade-in">
+          <div class="icon">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-red)" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+          </div>
+          <h3>优厚福利</h3>
+          <p>有竞争力的薪资、年终奖金、年度旅行，还有用不完的产品内测试用。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== Culture ==================== -->
+  <section class="section-culture">
+    <div class="container">
+      <div class="culture-content">
+        <div class="culture-image fade-in"></div>
+        <div class="culture-text fade-in">
+          <p class="section-label">Our Culture</p>
+          <h2>在这里，做真实的自己</h2>
+          <p>述己不仅仅是一个品牌，更是一个让创意自由生长的社区。我们鼓励每位成员勇敢表达，用产品讲述自己的故事。</p>
+          <p>没有复杂的层级，没有无意义的会议。我们只关注一件事：做出让自己骄傲的产品。</p>
+          <ul class="culture-values">
+            <li>真诚 — 对用户真诚，对伙伴真诚，对自己真诚</li>
+            <li>热爱 — 热爱设计，热爱生活，热爱每一个细节</li>
+            <li>勇敢 — 敢于不同，敢于尝试，敢于打破常规</li>
+            <li>共创 — 一起打磨，一起成长，一起庆祝每一次突破</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== Open Positions ==================== -->
+  <section class="section-positions">
+    <div class="container">
+      <p class="section-label">Open Positions</p>
+      <h2 class="section-title">热招岗位</h2>
+
+      <div class="position-filters">
+        <button class="filter-btn active" data-filter="all">全部</button>
+        <button class="filter-btn" data-filter="design">设计</button>
+        <button class="filter-btn" data-filter="tech">技术</button>
+        <button class="filter-btn" data-filter="marketing">市场</button>
+        <button class="filter-btn" data-filter="operation">运营</button>
+      </div>
+
+      <div class="positions-list">
+
+        <!-- 工业设计师 -->
+        <div class="position-card fade-in" data-category="design">
+          <div class="position-header">
+            <div class="position-info">
+              <h3>工业设计师</h3>
+              <div class="position-meta">
+                <span>📍 深圳</span>
+                <span>🎓 3-5年经验</span>
+                <span>💰 18K-30K</span>
+                <span class="tag-hot">急聘</span>
+              </div>
+            </div>
+            <div class="position-arrow">▼</div>
+          </div>
+          <div class="position-detail">
+            <h4>岗位职责</h4>
+            <ul>
+              <li>负责消费电子类产品（键盘、鼠标及周边）的工业设计方案输出</li>
+              <li>参与从概念草图到量产落地的全流程设计工作</li>
+              <li>进行CMF（色彩、材料、表面处理）趋势研究与应用</li>
+              <li>与结构工程师、供应商紧密协作，保证设计还原度</li>
+            </ul>
+            <h4>任职要求</h4>
+            <ul>
+              <li>工业设计或产品设计专业本科及以上学历</li>
+              <li>3年以上消费电子或生活美学产品设计经验</li>
+              <li>精通 Rhino / SolidWorks / KeyShot 等设计软件</li>
+              <li>对材质工艺有深入理解，有量产项目经验者优先</li>
+              <li>具备优秀的审美能力和设计表达能力</li>
+            </ul>
+            <a href="mailto:hr@shuji.design" class="btn-apply">立即投递</a>
+          </div>
+        </div>
+
+        <!-- 平面设计师 -->
+        <div class="position-card fade-in" data-category="design">
+          <div class="position-header">
+            <div class="position-info">
+              <h3>平面设计师</h3>
+              <div class="position-meta">
+                <span>📍 深圳</span>
+                <span>🎓 2-4年经验</span>
+                <span>💰 12K-22K</span>
+              </div>
+            </div>
+            <div class="position-arrow">▼</div>
+          </div>
+          <div class="position-detail">
+            <h4>岗位职责</h4>
+            <ul>
+              <li>负责品牌视觉体系的设计与维护，包括官网、电商详情页等</li>
+              <li>产品包装、说明书及周边物料的设计</li>
+              <li>社交媒体视觉内容创作（小红书、微博、公众号）</li>
+              <li>参与品牌拍摄方案的策划与执行</li>
+            </ul>
+            <h4>任职要求</h4>
+            <ul>
+              <li>视觉传达或平面设计相关专业本科及以上学历</li>
+              <li>精通 Adobe Creative Suite（PS、AI、ID）</li>
+              <li>有品牌视觉设计经验，审美能力出色</li>
+              <li>会摄影或视频剪辑者优先</li>
+            </ul>
+            <a href="mailto:hr@shuji.design" class="btn-apply">立即投递</a>
+          </div>
+        </div>
+
+        <!-- 前端开发工程师 -->
+        <div class="position-card fade-in" data-category="tech">
+          <div class="position-header">
+            <div class="position-info">
+              <h3>前端开发工程师</h3>
+              <div class="position-meta">
+                <span>📍 深圳</span>
+                <span>🎓 3-5年经验</span>
+                <span>💰 20K-35K</span>
+              </div>
+            </div>
+            <div class="position-arrow">▼</div>
+          </div>
+          <div class="position-detail">
+            <h4>岗位职责</h4>
+            <ul>
+              <li>负责品牌官网及电商平台前端开发与性能优化</li>
+              <li>参与小程序及H5活动页面的开发</li>
+              <li>与设计团队协作，实现高还原度的交互体验</li>
+              <li>持续优化页面加载速度和用户体验</li>
+            </ul>
+            <h4>任职要求</h4>
+            <ul>
+              <li>计算机相关专业本科及以上学历</li>
+              <li>精通 HTML/CSS/JavaScript，熟悉 React 或 Vue</li>
+              <li>有响应式设计和移动端适配经验</li>
+              <li>了解 WebGL 或交互动效开发者优先</li>
+            </ul>
+            <a href="mailto:hr@shuji.design" class="btn-apply">立即投递</a>
+          </div>
+        </div>
+
+        <!-- 品牌经理 -->
+        <div class="position-card fade-in" data-category="marketing">
+          <div class="position-header">
+            <div class="position-info">
+              <h3>品牌经理</h3>
+              <div class="position-meta">
+                <span>📍 深圳</span>
+                <span>🎓 5年以上经验</span>
+                <span>💰 25K-40K</span>
+                <span class="tag-hot">急聘</span>
+              </div>
+            </div>
+            <div class="position-arrow">▼</div>
+          </div>
+          <div class="position-detail">
+            <h4>岗位职责</h4>
+            <ul>
+              <li>制定品牌年度策略与传播计划，提升品牌知名度与美誉度</li>
+              <li>统筹品牌线上线下营销活动，包括新品发布、联名合作等</li>
+              <li>管理品牌社交媒体矩阵，制定内容策略与传播节奏</li>
+              <li>监测行业动态与竞品分析，为产品定位提供策略建议</li>
+            </ul>
+            <h4>任职要求</h4>
+            <ul>
+              <li>市场营销、广告或相关专业本科及以上学历</li>
+              <li>5年以上消费品牌或生活美学领域品牌管理经验</li>
+              <li>优秀的项目管理能力和跨部门沟通能力</li>
+              <li>熟悉社交媒体生态，有成功案例者优先</li>
+            </ul>
+            <a href="mailto:hr@shuji.design" class="btn-apply">立即投递</a>
+          </div>
+        </div>
+
+        <!-- 电商运营 -->
+        <div class="position-card fade-in" data-category="operation">
+          <div class="position-header">
+            <div class="position-info">
+              <h3>电商运营专员</h3>
+              <div class="position-meta">
+                <span>📍 深圳</span>
+                <span>🎓 2-3年经验</span>
+                <span>💰 10K-18K</span>
+              </div>
+            </div>
+            <div class="position-arrow">▼</div>
+          </div>
+          <div class="position-detail">
+            <h4>岗位职责</h4>
+            <ul>
+              <li>负责天猫/京东/小红书等电商平台的日常运营与维护</li>
+              <li>策划并执行店铺活动，提升流量与转化率</li>
+              <li>分析运营数据，输出优化方案</li>
+              <li>与设计、仓储团队协作，保障店铺高效运转</li>
+            </ul>
+            <h4>任职要求</h4>
+            <ul>
+              <li>电子商务或相关专业大专及以上学历</li>
+              <li>2年以上电商运营经验，熟悉主流平台规则</li>
+              <li>具备数据分析能力，能熟练使用生意参谋等工具</li>
+              <li>有设计类产品运营经验者优先</li>
+            </ul>
+            <a href="mailto:hr@shuji.design" class="btn-apply">立即投递</a>
+          </div>
+        </div>
+
+        <!-- 新媒体运营 -->
+        <div class="position-card fade-in" data-category="operation">
+          <div class="position-header">
+            <div class="position-info">
+              <h3>新媒体运营</h3>
+              <div class="position-meta">
+                <span>📍 深圳</span>
+                <span>🎓 1-3年经验</span>
+                <span>💰 10K-18K</span>
+              </div>
+            </div>
+            <div class="position-arrow">▼</div>
+          </div>
+          <div class="position-detail">
+            <h4>岗位职责</h4>
+            <ul>
+              <li>负责小红书、抖音、微博等新媒体平台的内容策划与发布</li>
+              <li>KOL/KOC 种草合作对接与效果追踪</li>
+              <li>跟踪平台热点，策划创意内容提升品牌曝光</li>
+              <li>维护粉丝社群，提升用户粘性与互动率</li>
+            </ul>
+            <h4>任职要求</h4>
+            <ul>
+              <li>新闻传播、广告或相关专业本科及以上学历</li>
+              <li>熟悉主流社交平台内容生态，网感好</li>
+              <li>优秀的文案写作能力，会基础的图片与视频处理</li>
+              <li>有生活方式/数码类账号运营经验者优先</li>
+            </ul>
+            <a href="mailto:hr@shuji.design" class="btn-apply">立即投递</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== Benefits ==================== -->
+  <section class="section-benefits">
+    <div class="container">
+      <p class="section-label">Benefits</p>
+      <h2 class="section-title">薪酬福利</h2>
+      <div class="benefits-grid">
+        <div class="benefit-card fade-in">
+          <div class="icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-red)" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div>
+            <h4>有竞争力的薪酬</h4>
+            <p>具有行业竞争力的薪资 + 年底双薪 + 绩效奖金，你的付出值得最好的回报。</p>
+          </div>
+        </div>
+        <div class="benefit-card fade-in">
+          <div class="icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-red)" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div>
+            <h4>弹性工作制</h4>
+            <p>上下班不打卡，支持混合办公。我们相信自由的环境能激发更好的创意。</p>
+          </div>
+        </div>
+        <div class="benefit-card fade-in">
+          <div class="icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-red)" stroke-width="1.5"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5l6.74-6.76Z"/><line x1="16" y1="8" x2="22" y2="14"/><line x1="14" y2="16" x1="12" y2="14"/></svg>
+          </div>
+          <div>
+            <h4>免费产品体验</h4>
+            <p>新产品内测优先体验，还有年度产品福利额度，让你第一时间感受创作成果。</p>
+          </div>
+        </div>
+        <div class="benefit-card fade-in">
+          <div class="icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-red)" stroke-width="1.5"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h4>年度旅行</h4>
+            <p>每年一次的团队旅行，一起去探索世界，发现生活中的更多可能。</p>
+          </div>
+        </div>
+        <div class="benefit-card fade-in">
+          <div class="icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-red)" stroke-width="1.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5Z"/></svg>
+          </div>
+          <div>
+            <h4>学习成长基金</h4>
+            <p>年度学习预算，支持你参加行业会议、线上课程，持续提升自己。</p>
+          </div>
+        </div>
+        <div class="benefit-card fade-in">
+          <div class="icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-red)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </div>
+          <div>
+            <h4>快乐工作氛围</h4>
+            <p>不定期团建、生日派对、节日惊喜……我们认真工作，也认真玩耍。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CTA ==================== -->
+  <section class="section-cta-careers">
+    <div class="container">
+      <div class="cta-box fade-in">
+        <p class="cta-label" style="font-family:var(--font-en);letter-spacing:4px;margin-bottom:var(--space-sm);color:rgba(255,255,255,0.6);">Don't See Your Role?</p>
+        <h2>没看到合适的岗位？</h2>
+        <p>我们始终欢迎优秀的人才。如果你热爱设计、热爱生活，相信能为我们带来不一样的视角，欢迎自荐。</p>
+        <p style="margin-bottom:var(--space-lg);color:rgba(255,255,255,0.5);">📧 hr@shuji.design</p>
+        <a href="mailto:hr@shuji.design" class="btn">自荐投递</a>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+  <script>
+    // 岗位筛选
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const filter = this.dataset.filter;
+        document.querySelectorAll('.position-card').forEach(card => {
+          card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'block' : 'none';
+        });
+      });
+    });
+
+    // 展开/收起岗位详情
+    document.querySelectorAll('.position-card').forEach(card => {
+      card.addEventListener('click', function(e) {
+        if (e.target.closest('.btn-apply')) return;
+        this.classList.toggle('open');
+      });
+    });
+
+    // 滚动淡入动画
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
