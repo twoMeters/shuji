@@ -82,7 +82,7 @@ function injectFooter() {
         </div>
         <div class="footer-bottom">
           <span>Copyright © SHUJI All Rights Reserved.</span>
-          <a href="https://beian.miit.gov.cn/">粤ICP备08101435号</a>
+          <a href="https://beian.miit.gov.cn/">粤ICP备2026087214号-1</a>
         </div>
       </div>
     </footer>
